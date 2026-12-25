@@ -1,0 +1,121 @@
+/* Aakash Kumar portfolio. Colours are light, then dark; the visitor's device picks. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#dfe0e1, #171718);
+  --ink: light-dark(#0b0b0b, #ececec);
+  --muted: light-dark(#4b4c4e, #a9aaac);
+  --line: light-dark(#b9babc, #3b3c3e);
+  --display: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
+  --text: "EB Garamond", "Garamond", Georgia, serif;
+  --gutter: max(4vw, 22px);
+  --label: 200px;
+  --gap: clamp(24px, 4vw, 56px);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 20px/1.5 var(--text); font-variant-numeric: lining-nums; overflow-x: clip; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, .statement { font: 500 clamp(36px, 4vw, 56px)/1.1 var(--display); letter-spacing: -0.015em; text-wrap: pretty; }
+h2 { font: italic 400 20px/1.5 var(--text); }
+h3 { font: 500 30px/1.15 var(--display); letter-spacing: -0.005em; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.wrap { max-width: 1200px; margin-inline: auto; }
+.muted, .side, .tools { color: var(--muted); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 8px; z-index: 2; background: var(--bg); padding: 10px 16px; }
+
+/* Header */
+.top { padding: clamp(18px, 2.6vw, 36px) var(--gutter); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; column-gap: 32px; }
+.top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.top .brand { margin-right: auto; font: 500 32px/1 var(--display); letter-spacing: -0.01em; }
+.top nav { display: flex; gap: 30px; }
+.top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-color: currentColor; }
+
+/* Icons and the light/dark button */
+.icons { display: flex; margin-right: -10px; }
+.icons a, .icons button { display: grid; place-items: center; width: 42px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.icons button[hidden] { display: none; }
+.icons svg { display: block; width: 21px; height: 21px; fill: currentColor; }
+.icons a:hover, .icons button:hover { color: var(--muted); }
+.icons button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Home: portrait and introduction */
+.opening { padding: clamp(20px, 3vw, 44px) var(--gutter) 0; }
+.opening .statement { max-width: 17em; }
+.opening h1 + .statement { margin-top: 0.55em; }
+.opening .wrap:has(.portrait) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: end; }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 76vh; object-fit: cover; object-position: 50% 32%; filter: grayscale(1) contrast(1.06); }
+
+/* Sections: small italic label on the left, content on the right */
+.page { padding: clamp(28px, 4vw, 60px) var(--gutter) 0; }
+.home.page { padding: 0; }
+.home .sections { padding-inline: var(--gutter); }
+.lead { margin-top: 20px; max-width: 30em; font-size: 24px; line-height: 1.4; color: var(--muted); }
+section.part, .page .wrap > section { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: var(--gap); margin-top: clamp(64px, 8vw, 120px); }
+section.part > *, .page .wrap > section > * { grid-column: 2; }
+section.part > h2, .page .wrap > section > h2 { grid-column: 1; grid-row: 1; }
+.big-text { font: 500 clamp(28px, 2.9vw, 38px)/1.2 var(--display); max-width: 22em; text-wrap: pretty; }
+.more { margin-top: 24px; }
+.prose p { max-width: 34em; }
+.prose p + p { margin-top: 0.9em; }
+
+/* Simple lists on the home page */
+.list li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list b { font: 500 27px/1.2 var(--display); }
+.list span { color: var(--muted); }
+
+/* Projects, jobs and education */
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 32px; padding: 30px 0; border-top: 1px solid var(--line); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row .big { font: 500 34px/1 var(--display); }
+.row .big + .side { margin-top: 8px; font-size: 17px; line-height: 1.35; }
+.row div > p:not(.muted):not(.big):not(.side) { margin-top: 12px; max-width: 34em; }
+.points { margin-top: 12px; padding-left: 1em; list-style: disc; max-width: 34em; }
+.points li + li { margin-top: 5px; }
+.points li::marker { color: var(--muted); }
+.row .tools { font-style: italic; font-size: 18px; }
+.skills div { padding: 16px 0; border-top: 1px solid var(--line); }
+.skills div:last-child { border-bottom: 1px solid var(--line); }
+.skills dt { font: 500 27px/1.2 var(--display); }
+.skills dd { margin-top: 4px; max-width: 36em; color: var(--muted); }
+
+/* Contact and footer */
+.contact { padding-inline: var(--gutter); }
+.contact .links { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 20px; }
+.contact .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact .email { overflow-wrap: anywhere; }
+footer { padding: clamp(64px, 8vw, 110px) var(--gutter) 32px; color: var(--muted); font-size: 17px; }
+
+@media (max-width: 860px) {
+  section.part, .page .wrap > section { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  section.part > *, .page .wrap > section > *, section.part > h2, .page .wrap > section > h2 { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 800px) {
+  .top nav { order: 3; width: 100%; justify-content: flex-start; gap: 30px; }
+}
+@media (max-width: 640px) {
+  .top nav { justify-content: space-between; gap: 12px; }
+  .opening .wrap:has(.portrait) { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-height: none; }
+  .top .wrap { column-gap: 8px; }
+  .top .brand { font-size: 27px; }
+  .icons a, .icons button { width: 40px; }
+  .list li { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row div + div { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .top nav { display: none; } body { background: #fff; color: #000; } }
+
+/* Full-height numerals, so 0 and 1 never look like letters. Keep this last. */
+h1, h2, h3, .statement, .big-text, .list b, .row .big, .skills dt { font-variant-numeric: lining-nums; }
